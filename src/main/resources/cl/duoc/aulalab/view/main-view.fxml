@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" prefWidth="780.0" prefHeight="480.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.aulalab.controller.MainController">
+    <padding>
+        <Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/>
+    </padding>
+
+    <Label text="Gestión de Solicitudes de Talleres - AulaLab" styleClass="titulo-principal"/>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Buscar:"/>
+        <TextField fx:id="txtBuscar" promptText="Código (LAB-0001) o Institución..." HBox.hgrow="ALWAYS"/>
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cbFiltroTipo" prefWidth="170.0"/>
+    </HBox>
+
+    <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="110.0"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140.0"/>
+            <TableColumn fx:id="colInstitucion" text="Institución" prefWidth="240.0"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="120.0"/>
+            <TableColumn fx:id="colValor" text="Valor" prefWidth="130.0"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Nuevo" onAction="#onNuevo" styleClass="btn-primario"/>
+        <Button text="Editar" onAction="#onEditar"/>
+        <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-peligro"/>
+    </HBox>
+</VBox>

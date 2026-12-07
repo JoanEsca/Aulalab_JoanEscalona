@@ -1,0 +1,6 @@
+cl\duoc\aulalab\controller\MainController.class
+cl\duoc\aulalab\dao\ReservaTallerDAO.class
+cl\duoc\aulalab\dao\ReservaRepository.class
+cl\duoc\aulalab\conexion\ConexionBD.class
+cl\duoc\aulalab\dao\ReservaTallerMYSQLDAO.class
+cl\duoc\aulalab\controller\FormularioController.class

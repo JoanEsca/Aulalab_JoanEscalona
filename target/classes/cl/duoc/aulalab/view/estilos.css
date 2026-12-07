@@ -1,0 +1,62 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f9;
+}
+
+.titulo-principal {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b365d;
+}
+
+.subtitulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c4a75;
+}
+
+.button {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.btn-primario {
+    -fx-background-color: #1b365d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #274b82;
+}
+
+.btn-peligro {
+    -fx-background-color: #c53030;
+    -fx-text-fill: white;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #9b2c2c;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #1b365d;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

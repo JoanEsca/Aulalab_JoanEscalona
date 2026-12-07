@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.aulalab.controller.FormularioController">
+    <padding>
+        <Insets top="18.0" right="20.0" bottom="18.0" left="20.0"/>
+    </padding>
+
+    <Label text="Datos de la Solicitud de Taller" styleClass="titulo-principal"/>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="140.0" prefWidth="150.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Código (LAB-0001):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="LAB-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Taller:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" promptText="Descripción del taller" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Sesiones (1-100):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSesiones" promptText="Ej: 2" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <Label text="Institución Relacionada" styleClass="subtitulo"/>
+
+    <CheckBox fx:id="chkNuevaInstitucion" text="Registrar nueva institución en este ingreso"/>
+
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="140.0" prefWidth="150.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Existente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbInstitucion" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Código (ENT-0001):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtInstCodigo" promptText="ENT-0001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtInstNombre" promptText="Nombre de la institución" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Correo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtInstCorreo" promptText="contacto@institucion.cl" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+    <HBox spacing="15.0">
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Taller de Química" styleClass="subtitulo"/>
+            <Label text="Participantes (1-500):"/>
+            <TextField fx:id="txtParticipantes" promptText="Ej: 15"/>
+            <Label text="Nivel:"/>
+            <ComboBox fx:id="cbNivel" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <Label text="Taller de Robótica" styleClass="subtitulo"/>
+            <Label text="Kit:"/>
+            <ComboBox fx:id="cbKit" maxWidth="Infinity"/>
+            <Label text="Modalidad:"/>
+            <ComboBox fx:id="cbModalidad" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <padding>
+            <Insets top="10.0"/>
+        </padding>
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button text="Guardar" onAction="#onGuardar" defaultButton="true" styleClass="btn-primario"/>
+    </HBox>
+</VBox>
