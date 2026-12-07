@@ -1,0 +1,47 @@
+CREATE DATABASE IF NOT EXISTS aulalab
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'alumno_java'@'localhost'
+  IDENTIFIED BY 'duoc2026';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON aulalab.*
+TO 'alumno_java'@'localhost';
+
+SHOW GRANTS FOR 'alumno_java'@'localhost';
+
+
+////////////////////////7
+
+
+CREATE DATABASE IF NOT EXISTS aulalab;
+USE aulalab;
+
+CREATE TABLE IF NOT EXISTS institucion (
+    codigo VARCHAR(10) PRIMARY KEY,
+    nombre VARCHAR(120) NOT NULL,
+    correo VARCHAR(120) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS reserva_taller (
+    codigo VARCHAR(10) PRIMARY KEY,
+    tipo VARCHAR(30) NOT NULL,
+    descripcion VARCHAR(255) NOT NULL,
+    cantidad_sesiones INT NOT NULL,
+    estado VARCHAR(20) NOT NULL,
+    codigo_institucion VARCHAR(10) NOT NULL,
+    participantes INT NULL,
+    nivel VARCHAR(20) NULL,
+    kit VARCHAR(20) NULL,
+    modalidad VARCHAR(20) NULL,
+    CONSTRAINT fk_reserva_institucion
+        FOREIGN KEY (codigo_institucion) REFERENCES institucion(codigo)
+);
+
+INSERT INTO institucion (codigo, nombre, correo) VALUES
+('ENT-0001', 'Liceo Científico Sur', 'contacto@liceosur.cl'),
+('ENT-0002', 'Colegio San Andrés', 'talleres@sanandres.cl');
+
+INSERT INTO reserva_taller (codigo, tipo, descripcion, cantidad_sesiones, estado, codigo_institucion, participantes, nivel, kit, modalidad) VALUES
+('LAB-0001', 'TallerQuimica', 'Reacciones ácido-base en laboratorio', 3, 'Pendiente', 'ENT-0001', 25, 'inicial', NULL, NULL),
+('LAB-0002', 'TallerRobotica', 'Programación de sensores básicos', 4, 'En proceso', 'ENT-0002', NULL, NULL, 'básico', 'guiada');
